@@ -45,18 +45,18 @@
 
 /* 3D Flip Card Utilities */
 .project-card {
-    height: 265px;
+    height: 295px;
 }
 
 @media (min-width: 640px) {
     .project-card {
-        height: 300px;
+        height: 325px;
     }
 }
 
 @media (min-width: 768px) {
     .project-card {
-        height: 360px;
+        height: 365px;
     }
 }
 
@@ -79,7 +79,11 @@
 
 .card-inner {
     transform-style: preserve-3d;
-    transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+    transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+    border: none !important;
+    border-radius: 1rem;
+    background: transparent !important;
+    box-shadow: 0 14px 34px -10px rgba(0, 0, 0, 0.6);
 }
 
 .project-card.flipped .card-inner {
@@ -90,10 +94,206 @@
 .card-back {
     backface-visibility: hidden;
     -webkit-backface-visibility: hidden;
+    border-radius: 1rem;
+}
+
+.card-front {
+    background: linear-gradient(180deg, hsl(220, 18%, 11%) 0%, hsl(220, 20%, 8.5%) 100%);
+    border: 1px solid hsla(220, 14%, 22%, 0.9);
+    transition: border-color 0.35s ease, box-shadow 0.35s ease;
+}
+
+.project-card:hover .card-front {
+    border-color: hsla(160, 84%, 45%, 0.42);
+}
+
+.card-front-media {
+    position: relative;
+}
+
+.card-front-media img {
+    transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.project-card:hover .card-front-media img {
+    transform: scale(1.06);
+}
+
+.card-front-media::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to top, hsl(220, 18%, 10%) 0%, rgba(16, 20, 27, 0.3) 42%, transparent 100%);
+    pointer-events: none;
+}
+
+.project-category-badge {
+    z-index: 2;
+    background: rgba(11, 15, 21, 0.78);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 1px solid hsla(160, 84%, 45%, 0.35);
+    color: hsl(160, 84%, 52%);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35);
+}
+
+.project-tech-tag {
+    background: hsla(220, 16%, 16%, 0.9);
+    border: 1px solid hsla(220, 14%, 26%, 0.75);
+    color: #cbd5e1;
 }
 
 .card-back {
     transform: rotateY(180deg);
+    background:
+        radial-gradient(circle at 92% 8%, hsla(160, 84%, 45%, 0.14) 0%, transparent 52%),
+        radial-gradient(circle at 8% 95%, hsla(185, 80%, 45%, 0.08) 0%, transparent 48%),
+        linear-gradient(165deg, hsl(220, 20%, 12%) 0%, hsl(220, 22%, 8%) 100%) !important;
+    border: 1px solid hsla(160, 84%, 45%, 0.38) !important;
+    box-shadow:
+        0 20px 44px -12px rgba(0, 0, 0, 0.75),
+        0 0 26px -8px hsla(160, 84%, 45%, 0.22),
+        inset 0 1px 0 0 rgba(255, 255, 255, 0.07) !important;
+    overflow: hidden;
+}
+
+.card-back::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 12%;
+    right: 12%;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, hsla(160, 84%, 52%, 0.7), transparent);
+    pointer-events: none;
+}
+
+.card-back-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    padding-bottom: 0.65rem;
+    border-bottom: 1px solid hsla(220, 14%, 24%, 0.75);
+}
+
+.card-back-title {
+    color: #f8fafc;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+}
+
+.card-back-pill {
+    background: hsla(160, 84%, 45%, 0.13);
+    border: 1px solid hsla(160, 84%, 45%, 0.32);
+    color: hsl(160, 84%, 55%);
+    padding: 0.2rem 0.6rem;
+    border-radius: 9999px;
+    font-size: 0.625rem;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    white-space: nowrap;
+}
+
+.card-back-section-label {
+    font-size: 0.625rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: hsla(160, 84%, 55%, 0.85);
+    margin-top: 0.65rem;
+    margin-bottom: 0.45rem;
+}
+
+.project-highlights {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.55rem;
+}
+
+.project-highlights li {
+    position: relative;
+    padding-left: 1rem;
+    color: #cbd5e1;
+    font-size: 0.68rem;
+    line-height: 1.42;
+}
+
+@media (min-width: 640px) {
+    .project-highlights li {
+        font-size: 0.75rem;
+        line-height: 1.48;
+    }
+}
+
+.project-highlights li::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0.42rem;
+    width: 6px;
+    height: 6px;
+    border-radius: 9999px;
+    background: hsl(160, 84%, 48%);
+    box-shadow: 0 0 8px hsla(160, 84%, 48%, 0.7);
+}
+
+.card-back-footer {
+    display: flex;
+    align-items: center;
+    gap: 0.625rem;
+    padding-top: 0.75rem;
+    border-top: 1px solid hsla(220, 14%, 24%, 0.75);
+}
+
+.project-btn-primary {
+    flex: 1;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.375rem;
+    padding: 0.5rem 0.75rem;
+    border-radius: 0.625rem;
+    background: linear-gradient(135deg, hsl(160, 84%, 46%), hsl(166, 82%, 38%));
+    color: #06140f;
+    font-size: 0.72rem;
+    font-weight: 700;
+    box-shadow: 0 4px 14px -2px hsla(160, 84%, 45%, 0.35);
+    transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
+    text-decoration: none;
+}
+
+.project-btn-primary:hover {
+    transform: translateY(-1px);
+    filter: brightness(1.06);
+    box-shadow: 0 6px 18px -2px hsla(160, 84%, 45%, 0.48);
+}
+
+.project-btn-secondary {
+    flex: 1;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.375rem;
+    padding: 0.5rem 0.75rem;
+    border-radius: 0.625rem;
+    background: hsla(220, 18%, 16%, 0.78);
+    border: 1px solid hsla(220, 14%, 28%, 0.9);
+    color: #e2e8f0;
+    font-size: 0.72rem;
+    font-weight: 600;
+    transition: transform 0.2s ease, border-color 0.2s ease, background-color 0.2s ease, color 0.2s ease;
+    text-decoration: none;
+}
+
+.project-btn-secondary:hover {
+    transform: translateY(-1px);
+    background: hsla(160, 84%, 45%, 0.12);
+    border-color: hsla(160, 84%, 45%, 0.5);
+    color: #ffffff;
 }
 
 /* Skill Tabs & Items */
